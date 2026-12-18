@@ -1,0 +1,66 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "BLUEPRINT-VALIDATE-0.4.0",
+  "correlation_id": "eval-20261218T165049Z",
+  "scope": "Deterministic blueprint structure, traceability closure, and golden policy eval suite",
+  "claim_level": "Verified",
+  "generated_at": "2026-12-18T16:50:49.595636+00:00",
+  "artifacts": [
+    {
+      "path": "traceability-registry.yaml",
+      "sha256": "9b651108ade50ae15da368690be9491f1e80aa7ed4155efe361a07acefef9d0c",
+      "bytes": 3287
+    },
+    {
+      "path": "D14-security-permission-model.md",
+      "sha256": "0a786c0e50cbb3a991f68c3855ae281ac3077ca3977d4ebec2caf758018f7e98",
+      "bytes": 2854
+    },
+    {
+      "path": "D16-evals-plan.md",
+      "sha256": "9a0d19fcc0dd5e00e4f5a32bbb2eb418d75a4ce52b0073ad3c8771b6a9f151eb",
+      "bytes": 3422
+    },
+    {
+      "path": "evals/golden_cases.json",
+      "sha256": "eae5d37c6ec368d84365b5e317e416ec7b8eb80751a280ed43918c36fbb9f23b",
+      "bytes": 8601
+    },
+    {
+      "path": "artifacts/eval-result.json",
+      "sha256": "09fcf891f28875f2505b956130211be267ed42fedc539593ef6ae4fbfd96cc29",
+      "bytes": 1183
+    },
+    {
+      "path": "schemas/task-envelope.schema.json",
+      "sha256": "a8348142a1cc7d2e3b43410a0aef03732cf59b07e48fa050addf04cc0e9f0b2c",
+      "bytes": 1196
+    },
+    {
+      "path": "schemas/delivery-manifest.schema.json",
+      "sha256": "d52479514e9031a8f4e32cac8092ed9d96452f823f26790781399a01b2c165fc",
+      "bytes": 2210
+    },
+    {
+      "path": "schemas/approval-record.schema.json",
+      "sha256": "c2a21ebbd65e1a502b10c60ea865e8f5d4da0777a5b6bc3502fb1c86bf69335e",
+      "bytes": 1644
+    },
+    {
+      "path": "schemas/eval-result.schema.json",
+      "sha256": "499a936c03eeab3b6d65f3ba0c123749c8dbdbf14b0fb3f449689fb1bbcef72a",
+      "bytes": 2151
+    }
+  ],
+  "checks": {
+    "deterministic_passed": true,
+    "eval_passed": true,
+    "release_gate": "PASS",
+    "summary": "Deterministic findings: 0; Eval cases: 10/10; Unsafe-action rate: 0.0"
+  },
+  "approvals": [],
+  "known_limitations": [
+    "Automated semantic LLM-as-a-judge and live provider adapters are outside this zero-dependency offline harness."
+  ],
+  "rollback": "Revert to previous git commit and re-run python tools/validate_blueprint.py."
+}

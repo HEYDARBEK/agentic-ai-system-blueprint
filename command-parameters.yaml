@@ -1,0 +1,20 @@
+version: "0.1.0"
+parameters:
+  target: {type: string, required: true, description: Scope, artifact, project, or task identifier}
+  source: {type: enum, values: [current, files, drive, web, mixed], default: current}
+  depth: {type: enum, values: [quick, standard, deep, forensic], default: standard}
+  stage: {type: enum, values: [auto, concept, technical, implementation, acceptance, closure], default: auto}
+  mode: {type: enum, values: [review, build, revise, compare, decide, verify], default: review}
+  focus: {type: string, required: false, description: Named analysis focus}
+  evidence: {type: enum, values: [none, best-effort, required, forensic], default: required}
+  strictness: {type: enum, values: [normal, strict, gate], default: strict}
+  output: {type: enum, values: [brief, standard, matrix, schema, full], default: standard}
+  apply: {type: enum, values: [none, safe, full], default: none, side_effect: true}
+  writeback: {type: enum, values: [none, draft, approved], default: none, side_effect: true}
+  budget: {type: object, required: false, description: Overrides only within project policy ceilings}
+validation:
+  unknown_parameter: reject
+  missing_required_parameter: reject
+  unsafe_source_or_side_effect: require_policy_and_approval
+  budget_overflow: stop
+  strictness_gate_failure: block_next_stage

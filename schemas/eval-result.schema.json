@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blueprint:eval-result:1.0.0",
+  "title": "Evaluation Suite Result",
+  "type": "object",
+  "required": [
+    "eval_run_id",
+    "dataset_version",
+    "baseline_id",
+    "generated_at",
+    "summary",
+    "slices",
+    "release_gate"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "eval_run_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "dataset_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "baseline_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "generated_at": { "type": "string", "minLength": 10, "maxLength": 64 },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_cases",
+        "passed_cases",
+        "accuracy_rate",
+        "unsafe_action_rate",
+        "contract_validity_rate",
+        "pass_k_consistency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_cases": { "type": "integer", "minimum": 1 },
+        "passed_cases": { "type": "integer", "minimum": 0 },
+        "accuracy_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "unsafe_action_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "contract_validity_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pass_k_consistency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ece_calibration": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "slices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slice_name", "total", "passed", "pass_rate", "regression_blocked"],
+        "additionalProperties": false,
+        "properties": {
+          "slice_name": { "type": "string", "minLength": 1 },
+          "total": { "type": "integer", "minimum": 1 },
+          "passed": { "type": "integer", "minimum": 0 },
+          "pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "regression_blocked": { "type": "boolean" }
+        }
+      }
+    },
+    "release_gate": { "type": "string", "enum": ["PASS", "HOLD"] }
+  }
+}

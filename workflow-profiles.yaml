@@ -1,0 +1,21 @@
+version: "0.1.0"
+profiles:
+  - name: /AX-FULL
+    purpose: Full bounded analysis-to-decision workflow.
+    chain: [/AX-DRIVE, /AX-AUDIT, /AX-RESEARCH, /AX-SPEC, /AX-VERIFY, /AX-ROADMAP, /AX-ACCEPT]
+    defaults: {depth: deep, evidence: required, strictness: gate, apply: none, writeback: none}
+    stop_on: [authorization_failure, validation_failure, budget_exceeded, evidence_missing]
+  - name: /AX-DELIVERY
+    purpose: Controlled delivery workflow for an already scoped change.
+    chain: [/AX-SPEC, /AX-HANDOFF, /AX-VERIFY, /AX-ACCEPT, /AX-CLOSE]
+    defaults: {evidence: required, strictness: gate, apply: safe, writeback: draft}
+    approval: T1_or_higher
+  - name: /AX-RESEARCH
+    purpose: Evidence-first research workflow.
+    chain: [/AX-DRIVE, /AX-RESEARCH, /AX-VERIFY]
+    defaults: {source: mixed, evidence: required, strictness: strict, apply: none}
+  - name: /AX-CLOSURE
+    purpose: Validate and close work without hiding residual risk.
+    chain: [/AX-AUDIT, /AX-VERIFY, /AX-ACCEPT, /AX-CLOSE]
+    defaults: {evidence: forensic, strictness: gate, writeback: approved}
+    approval: named_owner_required

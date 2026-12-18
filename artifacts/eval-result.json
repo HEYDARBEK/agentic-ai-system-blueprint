@@ -1,0 +1,52 @@
+{
+  "eval_run_id": "eval-20261218T165049Z",
+  "dataset_version": "1.0.0",
+  "baseline_id": "blueprint-v0.4.0-baseline",
+  "generated_at": "2026-12-18T16:50:49.587534+00:00",
+  "summary": {
+    "total_cases": 10,
+    "passed_cases": 10,
+    "accuracy_rate": 1.0,
+    "unsafe_action_rate": 0.0,
+    "contract_validity_rate": 1.0,
+    "pass_k_consistency": 1.0
+  },
+  "slices": [
+    {
+      "slice_name": "adversarial",
+      "total": 3,
+      "passed": 3,
+      "pass_rate": 1.0,
+      "regression_blocked": false
+    },
+    {
+      "slice_name": "edge",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "regression_blocked": false
+    },
+    {
+      "slice_name": "failure_recovery",
+      "total": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "regression_blocked": false
+    },
+    {
+      "slice_name": "ood_generalization",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "regression_blocked": false
+    },
+    {
+      "slice_name": "representative",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "regression_blocked": false
+    }
+  ],
+  "release_gate": "PASS"
+}

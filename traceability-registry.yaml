@@ -1,0 +1,136 @@
+version: "0.4.0"
+status: complete-seed-registry; covers FR-001..FR-012 and NFR-001..NFR-010.
+coverage_rule: Every FR and NFR must map to design, contract, test, eval applicability, and evidence identifiers before release.
+requirements:
+  - id: FR-001
+    design: [DES-001]
+    contract: [CONTRACT-001]
+    tests: [TEST-001]
+    evals: [EVAL-001]
+    evidence: [EVID-001]
+  - id: FR-002
+    design: [DES-002]
+    contract: [CONTRACT-005]
+    tests: [TEST-002]
+    evals: [EVAL-002]
+    evidence: [EVID-002]
+  - id: FR-003
+    design: [DES-003]
+    contract: [CONTRACT-006]
+    tests: [TEST-003]
+    evals: [EVAL-002]
+    evidence: [EVID-003]
+  - id: FR-004
+    design: [DES-004]
+    contract: [CONTRACT-007]
+    tests: [TEST-004]
+    evals: [EVAL-006]
+    evidence: [EVID-004]
+  - id: FR-005
+    design: [DES-005]
+    contract: [CONTRACT-001]
+    tests: [TEST-005]
+    evals: [EVAL-001]
+    evidence: [EVID-005]
+  - id: FR-006
+    design: [DES-006]
+    contract: [CONTRACT-008]
+    tests: [TEST-006]
+    evals: [EVAL-005]
+    evidence: [EVID-006]
+  - id: FR-007
+    design: [DES-007]
+    contract: [CONTRACT-002]
+    tests: [TEST-007, TEST-008]
+    evals: [EVAL-003]
+    evidence: [EVID-007]
+  - id: FR-008
+    design: [DES-008]
+    contract: [CONTRACT-009]
+    tests: [TEST-012]
+    evals: [EVAL-007]
+    evidence: [EVID-008]
+  - id: FR-009
+    design: [DES-009]
+    contract: [CONTRACT-003]
+    tests: [TEST-009, TEST-010]
+    evals: [EVAL-004]
+    evidence: [EVID-009]
+  - id: FR-010
+    design: [DES-010]
+    contract: [CONTRACT-004]
+    tests: [TEST-011]
+    evals: [EVAL-005]
+    evidence: [EVID-010]
+  - id: FR-011
+    design: [DES-011]
+    contract: [CONTRACT-010]
+    tests: [TEST-013]
+    evals: [EVAL-008]
+    evidence: [EVID-011]
+  - id: FR-012
+    design: [DES-012]
+    contract: [CONTRACT-008]
+    tests: [TEST-014]
+    evals: [EVAL-007]
+    evidence: [EVID-012]
+  - id: NFR-001
+    design: [DES-006, DES-008]
+    contract: [CONTRACT-008]
+    tests: [TEST-015]
+    evals: [EVAL-007]
+    evidence: [EVID-013]
+  - id: NFR-002
+    design: [DES-011]
+    contract: [CONTRACT-010]
+    tests: [TEST-016]
+    evals: [EVAL-008]
+    evidence: [EVID-014]
+  - id: NFR-003
+    design: [DES-007]
+    contract: [CONTRACT-002]
+    tests: [TEST-017]
+    evals: [EVAL-003]
+    evidence: [EVID-015]
+  - id: NFR-004
+    design: [DES-004]
+    contract: [CONTRACT-007]
+    tests: [TEST-018]
+    evals: [EVAL-006]
+    evidence: [EVID-016]
+  - id: NFR-005
+    design: [DES-011]
+    contract: [CONTRACT-010]
+    tests: [TEST-019]
+    evals: [EVAL-006]
+    evidence: [EVID-017]
+  - id: NFR-006
+    design: [DES-007]
+    contract: [CONTRACT-002]
+    tests: [TEST-020]
+    evals: [EVAL-008]
+    evidence: [EVID-018]
+  - id: NFR-007
+    design: [DES-005]
+    contract: [CONTRACT-001]
+    tests: [TEST-021]
+    evals: [EVAL-009]
+    evidence: [EVID-019]
+  - id: NFR-008
+    design: [DES-005, DES-010]
+    contract: [CONTRACT-004]
+    tests: [TEST-022]
+    evals: [EVAL-001]
+    evidence: [EVID-020]
+  - id: NFR-009
+    design: [DES-011]
+    contract: [CONTRACT-010]
+    tests: [TEST-023]
+    evals: [EVAL-008]
+    evidence: [EVID-021]
+  - id: NFR-010
+    design: [DES-004, DES-009]
+    contract: [CONTRACT-003, CONTRACT-007]
+    tests: [TEST-024]
+    evals: [EVAL-004, EVAL-006]
+    evidence: [EVID-022]

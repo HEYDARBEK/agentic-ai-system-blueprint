@@ -1,0 +1,74 @@
+version: "0.1.0"
+commands:
+  - name: /AX-DRIVE
+    family: source
+    purpose: Inspect an approved file or Drive source and its active version.
+    parameters: [source, target, depth, evidence, strictness]
+    maps_to: [D05, D12, D14, D17, D18]
+    output: source-inventory-and-findings
+    risk: T0
+    side_effect: read
+  - name: /AX-AUDIT
+    family: analysis
+    purpose: Audit scope, consistency, risks, and improvement opportunities.
+    parameters: [target, depth, focus, source, evidence, strictness]
+    maps_to: [D01, D04, D14, D15, D16, D18]
+    output: audit-report
+    risk: T0
+    side_effect: read
+  - name: /AX-ROADMAP
+    family: strategy
+    purpose: Produce phased work, dependencies, gates, owners, resources, and rollback points.
+    parameters: [target, depth, source, mode, output, strictness]
+    maps_to: [D01, D02, D04, D06, D14, D19, D20]
+    output: roadmap
+    risk: T0
+    side_effect: read
+  - name: /AX-SPEC
+    family: technical
+    purpose: Convert an approved scope into a testable technical specification.
+    parameters: [target, focus, source, evidence, strictness, output]
+    maps_to: [D03, D04, D05, D07, D08, D09, D15]
+    output: technical-specification
+    risk: T0
+    side_effect: read
+  - name: /AX-RESEARCH
+    family: research
+    purpose: Gather and compare evidence from approved sources.
+    parameters: [target, source, focus, evidence, depth]
+    maps_to: [D12, D16, D18]
+    output: research-brief
+    risk: T0
+    side_effect: read
+  - name: /AX-VERIFY
+    family: validation
+    purpose: Check claims, artifacts, tests, and evidence against acceptance criteria.
+    parameters: [target, evidence, strictness, output]
+    maps_to: [D15, D16, D17, D18]
+    output: verification-report
+    risk: T0
+    side_effect: read
+  - name: /AX-ACCEPT
+    family: gate
+    purpose: Evaluate whether a release or stage satisfies its acceptance gate.
+    parameters: [target, strictness, evidence, mode]
+    maps_to: [D15, D16, D18, D19]
+    output: gate-decision
+    risk: T1
+    side_effect: read
+  - name: /AX-HANDOFF
+    family: workflow
+    purpose: Transfer a bounded task with context, constraints, evidence, and ownership.
+    parameters: [target, mode, evidence, strictness]
+    maps_to: [D07, D08, D09, D10, D18]
+    output: handoff-record
+    risk: T1
+    side_effect: workflow
+  - name: /AX-CLOSE
+    family: lifecycle
+    purpose: Close a task after validation, evidence, unresolved-risk review, and approval checks.
+    parameters: [target, evidence, strictness, writeback]
+    maps_to: [D10, D18, D19]
+    output: closure-record
+    risk: T1
+    side_effect: write

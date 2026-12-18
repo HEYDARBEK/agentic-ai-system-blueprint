@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blueprint:approval-record:1.0.0",
+  "title": "Human Approval Record",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "task_id",
+    "risk_tier",
+    "approver",
+    "auth_strength",
+    "scope_sha256",
+    "action_digest",
+    "policy_version",
+    "issued_at",
+    "expires_at",
+    "decision",
+    "revoked",
+    "single_use",
+    "audit_ref"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "approval_id": { "type": "string", "pattern": "^APR-[A-Za-z0-9._-]{1,64}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "risk_tier": { "type": "string", "enum": ["T0", "T1", "T2", "T3"] },
+    "approver": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "secondary_approver": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "auth_strength": { "type": "string", "enum": ["sso", "mfa", "hardware_key"] },
+    "scope_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "action_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "issued_at": { "type": "string", "minLength": 10, "maxLength": 64 },
+    "expires_at": { "type": "string", "minLength": 10, "maxLength": 64 },
+    "decision": { "type": "string", "enum": ["approved", "rejected", "expired"] },
+    "revoked": { "type": "boolean" },
+    "single_use": { "type": "boolean" },
+    "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "audit_ref": { "type": "string", "minLength": 1, "maxLength": 256 }
+  }
+}
